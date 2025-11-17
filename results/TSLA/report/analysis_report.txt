@@ -1,0 +1,93 @@
+================================================================================
+STOCK MARKET PREDICTION EXPLAINABILITY FRAMEWORK - ANALYSIS REPORT
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Analysis Date: 2025-11-12 02:16:25
+Stock Analyzed: TSLA
+Training Period: First 80% of data (964 samples)
+Test Period: Last 20% of data (242 samples)
+Features Used: 27 technical indicators
+
+2. MODEL PERFORMANCE COMPARISON
+--------------------------------------------------------------------------------
+              Model  Accuracy  Precision   Recall  F1-Score
+Logistic Regression  0.462810   0.466667 0.459016  0.462810
+      Random Forest  0.483471   0.481013 0.311475  0.378109
+               LSTM  0.566038   0.554688 0.669811  0.606838
+  Momentum Baseline  0.493776   0.500000 0.500000  0.500000
+
+3. KEY INSIGHTS
+--------------------------------------------------------------------------------
+Best Performing Model: LSTM (F1-Score: 0.6068)
+
+Top 3 Features (Logistic Regression): ATR, Stoch_K, BB_Upper
+Top 3 Features (Random Forest): Volume_Ratio, BB_Width, Momentum_20
+
+4. LAG DETECTION FINDINGS
+--------------------------------------------------------------------------------
+Logistic Regression: LAGGING (Lag Ratio: 1.2920, Severity: medium)
+Random Forest: LAGGING (Lag Ratio: 1.0055, Severity: low)
+LSTM: LAGGING (Lag Ratio: 1.1564, Severity: medium)
+Momentum Baseline: NOT LAGGING (Lag Ratio: nan, Severity: low)
+
+5. CONFIDENCE ANALYSIS
+--------------------------------------------------------------------------------
+Logistic Regression:
+  Mean Confidence: 0.079
+  High Confidence Accuracy: 0.493
+  Confidence-Accuracy Correlation: -0.027
+Random Forest:
+  Mean Confidence: 0.047
+  High Confidence Accuracy: 0.592
+  Confidence-Accuracy Correlation: 0.135
+LSTM:
+  Mean Confidence: 0.059
+  High Confidence Accuracy: 0.491
+  Confidence-Accuracy Correlation: -0.047
+Momentum Baseline:
+  Mean Confidence: 0.000
+  High Confidence Accuracy: 0.000
+  Confidence-Accuracy Correlation: 0.000
+
+6. SHAP VALUES ANALYSIS
+--------------------------------------------------------------------------------
+
+Logistic Regression - Top 5 Features by SHAP Importance:
+  1. Stoch_K                  : Mean |SHAP| = 0.124027
+  2. BB_Upper                 : Mean |SHAP| = 0.119437
+  3. BB_Position              : Mean |SHAP| = 0.088775
+  4. BB_Width                 : Mean |SHAP| = 0.079040
+  5. Stoch_D                  : Mean |SHAP| = 0.077036
+
+Random Forest - Top 5 Features by SHAP Importance:
+  1. SMA_20                   : Mean |SHAP| = 0.017844
+  2. SMA_50                   : Mean |SHAP| = 0.017508
+  3. BB_Width                 : Mean |SHAP| = 0.015787
+  4. MACD_Histogram           : Mean |SHAP| = 0.015718
+  5. BB_Lower                 : Mean |SHAP| = 0.014207
+
+LSTM - Top 5 Features by SHAP Importance:
+  1. Stoch_K                  : Mean |SHAP| = 0.012058
+  2. Volatility               : Mean |SHAP| = 0.008669
+  3. MACD_Histogram           : Mean |SHAP| = 0.008085
+  4. ATR                      : Mean |SHAP| = 0.007945
+  5. HL_Ratio                 : Mean |SHAP| = 0.007777
+
+Note: SHAP values show how each feature contributes to individual predictions.
+Positive SHAP values push predictions higher, negative values push lower.
+
+7. ENSEMBLE PERFORMANCE
+--------------------------------------------------------------------------------
+equal_weights: Accuracy = 0.4858, F1 = 0.4631
+performance_weights: Accuracy = 0.4717, F1 = 0.4400
+majority_vote: Accuracy = 0.4858, F1 = 0.3699
+
+8. RECOMMENDATIONS
+--------------------------------------------------------------------------------
+1. Models should be evaluated not just on accuracy, but on their ability to predict future prices (not lag)
+2. Feature importance varies across models - ensemble approaches can leverage different strengths
+3. Confidence analysis helps identify when models are uncertain - important for risk management
+4. Temporal performance shows models may perform differently in different market conditions
+5. Lag detection is critical - models that lag past prices are not actionable for trading
